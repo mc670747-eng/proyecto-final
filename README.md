@@ -103,13 +103,13 @@ Pie sugerido: **Figura N.** [Descripción de la pantalla y acción demostrada]. 
    APP_URL=http://localhost:8000
    DB_CONNECTION=sqlite
    DB_DATABASE=/ruta/absoluta/al/proyecto/database/database.sqlite
-   MONGODB_URI=mongodb://127.0.0.1:27017
+   MONGODB_URI=mongodb://127.0.0.1:27019
    MONGODB_DATABASE=libros_db
    VITE_API_URL=
    FRONTEND_URL=
    ```
 
-   Si el archivo aún no existe, créalo desde la raíz del proyecto con `touch database/database.sqlite`. No subas `.env`, contraseñas, cadenas de conexión ni tokens al repositorio.
+   Si el archivo aún no existe, créalo desde la raíz del proyecto con `touch database/database.sqlite`. En el entorno local de este proyecto, MongoDB de desarrollo escucha en el puerto `27019` y solo acepta conexiones de `127.0.0.1`; en esta máquina quedó habilitado como servicio del usuario `nimbo-mongodb`. En otro equipo, crea el directorio de datos y arráncalo ligado solo a localhost con `mkdir -p "$HOME/.local/share/nimbo-mongodb"` y `mongod --dbpath "$HOME/.local/share/nimbo-mongodb" --bind_ip 127.0.0.1 --port 27019 --fork --logpath "$HOME/.local/share/nimbo-mongodb/mongod.log"`. No expongas una instancia local sin autenticación a la red. No subas `.env`, contraseñas, cadenas de conexión ni tokens al repositorio.
 
 4. Ejecuta las migraciones y arranca Laravel y Vite en terminales separadas:
 
