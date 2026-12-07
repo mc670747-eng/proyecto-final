@@ -6,15 +6,21 @@ export const saveToken = (token) => window.localStorage.setItem(TOKEN_KEY, token
 export const clearToken = () => window.localStorage.removeItem(TOKEN_KEY);
 
 export async function apiRequest(path, { method = 'GET', body, token = getToken() } = {}) {
-    const response = await fetch(`${API_URL}/api${path}`, {
-        method,
-        headers: {
-            Accept: 'application/json',
-            ...(body ? { 'Content-Type': 'application/json' } : {}),
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        ...(body ? { body: JSON.stringify(body) } : {}),
-    });
+    let response;
+
+    try {
+        response = await fetch(`${API_URL}/api${path}`, {
+            method,
+            headers: {
+                Accept: 'application/json',
+                ...(body ? { 'Content-Type': 'application/json' } : {}),
+                ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            ...(body ? { body: JSON.stringify(body) } : {}),
+        });
+    } catch {
+        throw new Error('No se pudo conectar con la API. Comprueba que Laravel esté iniciado y que VITE_API_URL apunte al servidor.');
+    }
 
     const data = response.status === 204 ? null : await response.json().catch(() => null);
 

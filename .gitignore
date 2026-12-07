@@ -1,6 +1,7 @@
 /.env
 /vendor/
 /node_modules/
+/database/database.sqlite
 /storage/*.key
 /storage/logs/*
 /storage/framework/cache/*
