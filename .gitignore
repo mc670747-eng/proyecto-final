@@ -7,5 +7,7 @@
 /storage/framework/sessions/*
 /storage/framework/views/*
 /public/build/
+/dist/
+/.phpunit.result.cache
 .idea/
 .vscode/

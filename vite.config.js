@@ -1,21 +1,27 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
-import tailwindcss from '@tailwindcss/vite';
+
+const githubPages = process.env.VITE_GITHUB_PAGES === 'true';
+const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? '';
+const githubPagesBase = repositoryName.endsWith('.github.io') || repositoryName === ''
+    ? '/'
+    : `/${repositoryName}/`;
 
 export default defineConfig({
+    base: githubPages ? githubPagesBase : '/',
     plugins: [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
-        }),
-        tailwindcss(),
+        react(),
+        ...(!githubPages
+            ? [
+                  laravel({
+                      input: ['resources/js/app.jsx'],
+                      refresh: true,
+                  }),
+              ]
+            : []),
     ],
+    build: githubPages ? { outDir: 'dist' } : undefined,
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],

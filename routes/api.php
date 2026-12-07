@@ -1,10 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LibroController;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/libros', [LibroController::class, 'index']);
-Route::post('/libros', [LibroController::class, 'store']);
-Route::get('/libros/{id}', [LibroController::class, 'show']);
-Route::put('/libros/{id}', [LibroController::class, 'update']);
-Route::delete('/libros/{id}', [LibroController::class, 'destroy']);
+Route::post('/auth/register', [AuthController::class, 'register']);
+Route::post('/auth/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/auth/user', [AuthController::class, 'user']);
+    Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+    Route::apiResource('libros', LibroController::class)->parameters(['libros' => 'id']);
+});

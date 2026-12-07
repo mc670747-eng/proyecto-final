@@ -1,0 +1,33 @@
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const TOKEN_KEY = 'nimbo_token';
+
+export const getToken = () => window.localStorage.getItem(TOKEN_KEY);
+export const saveToken = (token) => window.localStorage.setItem(TOKEN_KEY, token);
+export const clearToken = () => window.localStorage.removeItem(TOKEN_KEY);
+
+export async function apiRequest(path, { method = 'GET', body, token = getToken() } = {}) {
+    const response = await fetch(`${API_URL}/api${path}`, {
+        method,
+        headers: {
+            Accept: 'application/json',
+            ...(body ? { 'Content-Type': 'application/json' } : {}),
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        ...(body ? { body: JSON.stringify(body) } : {}),
+    });
+
+    const data = response.status === 204 ? null : await response.json().catch(() => null);
+
+    if (!response.ok) {
+        const error = new Error(data?.message || 'No se pudo completar la solicitud.');
+        error.status = response.status;
+        error.errors = data?.errors || {};
+        throw error;
+    }
+
+    return data;
+}
+
+export function getBookId(book) {
+    return String(book.id ?? book._id ?? '');
+}
