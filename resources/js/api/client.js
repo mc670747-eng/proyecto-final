@@ -8,6 +8,10 @@ export const saveToken = (token) => window.localStorage.setItem(TOKEN_KEY, token
 export const clearToken = () => window.localStorage.removeItem(TOKEN_KEY);
 
 export async function apiRequest(path, { method = 'GET', body, token = getToken() } = {}) {
+    if (import.meta.env.VITE_GITHUB_PAGES === 'true' && !API_URL) {
+        throw new Error('La página está publicada, pero aún falta conectar la API de Laravel. Configura VITE_API_URL en las variables de GitHub Actions.');
+    }
+
     let response;
 
     try {
