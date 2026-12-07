@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { BookOpen, Check, Edit3, LibraryBig, Plus, Search, Trash2, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import { getSpanishErrorMessage } from '../api/errorMessages';
 import { getBookId } from '../api/client';
 import BookModal from '../components/BookModal';
 import { useToast } from '../contexts/ToastContext';
@@ -37,7 +38,7 @@ export default function BooksPage() {
             await remove(deleting);
             setDeleting(null);
         } catch (deleteError) {
-            notify(deleteError.message, 'error');
+            notify(getSpanishErrorMessage(deleteError), 'error');
         }
     }
 

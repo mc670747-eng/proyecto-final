@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ApiAuthenticationTest extends TestCase
@@ -41,6 +42,28 @@ class ApiAuthenticationTest extends TestCase
             ->assertJsonValidationErrors(['name', 'email', 'password']);
     }
 
+    #[DataProvider('invalidRegistrationPasswords')]
+    public function test_registration_rejects_passwords_missing_a_required_character(string $password, string $expectedMessage): void
+    {
+        $this->postJson('/api/auth/register', [
+            'name' => 'Lectora Nimbo',
+            'email' => 'password-rules@example.test',
+            'password' => $password,
+            'password_confirmation' => $password,
+        ])->assertUnprocessable()
+            ->assertJsonPath('errors.password.0', $expectedMessage);
+    }
+
+    public static function invalidRegistrationPasswords(): array
+    {
+        return [
+            'uppercase required' => ['lectura2026!', 'La contraseña debe incluir al menos una letra mayúscula.'],
+            'number required' => ['Lectura-segura!', 'La contraseña debe incluir al menos un número.'],
+            'special character required' => ['Lectura2026', 'La contraseña debe incluir al menos un carácter especial.'],
+            'minimum length required' => ['A1!', 'La contraseña debe tener al menos 8 caracteres.'],
+        ];
+    }
+
     public function test_login_requires_credentials(): void
     {
         $this->postJson('/api/auth/login', [])->assertUnprocessable()
@@ -52,8 +75,8 @@ class ApiAuthenticationTest extends TestCase
         $response = $this->postJson('/api/auth/register', [
             'name' => 'Lectora Nimbo',
             'email' => 'lectora@example.test',
-            'password' => 'lectura-segura',
-            'password_confirmation' => 'lectura-segura',
+            'password' => 'Lectura-2026!',
+            'password_confirmation' => 'Lectura-2026!',
         ]);
 
         $response->assertCreated()->assertJsonPath('user.name', 'Lectora Nimbo');
@@ -69,8 +92,8 @@ class ApiAuthenticationTest extends TestCase
         $token = $this->postJson('/api/auth/register', [
             'name' => 'Lectora Nimbo',
             'email' => 'logout@example.test',
-            'password' => 'lectura-segura',
-            'password_confirmation' => 'lectura-segura',
+            'password' => 'Lectura-2026!',
+            'password_confirmation' => 'Lectura-2026!',
         ])->json('token');
 
         $this->withToken($token)->postJson('/api/auth/logout')->assertOk();

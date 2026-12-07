@@ -1,3 +1,5 @@
+import { translateValidationMessage } from './errorMessages';
+
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const TOKEN_KEY = 'nimbo_token';
 
@@ -25,9 +27,15 @@ export async function apiRequest(path, { method = 'GET', body, token = getToken(
     const data = response.status === 204 ? null : await response.json().catch(() => null);
 
     if (!response.ok) {
-        const error = new Error(data?.message || 'No se pudo completar la solicitud.');
+        const validationErrors = Object.fromEntries(
+            Object.entries(data?.errors || {}).map(([field, messages]) => [
+                field,
+                messages.map((message) => translateValidationMessage(message, field)),
+            ]),
+        );
+        const error = new Error(translateValidationMessage(data?.message || 'No se pudo completar la solicitud.'));
         error.status = response.status;
-        error.errors = data?.errors || {};
+        error.errors = validationErrors;
         throw error;
     }
 
