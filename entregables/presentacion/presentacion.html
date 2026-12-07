@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbo — Presentación de proyecto final</title>
+<style>
+@page{size:13.333333in 7.5in;margin:0}
+:root{--ink:#252638;--muted:#777a90;--purple:#6851cb;--lav:#f0edff;--blue:#eaf2ff;--paper:#f8f9fd;--line:#e6e8f1;--gold:#e5bd72;--green:#4c9a7a}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#e8eaf1;color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}.deck{margin:0 auto}.slide{position:relative;width:1280px;height:720px;overflow:hidden;padding:62px 76px;background:var(--paper);page-break-after:always;break-after:page}.slide:last-child{page-break-after:auto;break-after:auto}.slide:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 94% 4%,#e4e9ff 0,transparent 28%)}.slide>*{position:relative;z-index:1}.cover{padding:0 74px;background:linear-gradient(125deg,#47349d 0%,#6650c4 48%,#8978e3 100%);color:white}.cover:before{background:radial-gradient(circle at 76% 32%,#ffffff24 0 2%,transparent 34%),radial-gradient(circle at 100% 100%,#cebfff28,transparent 42%)}.cover:after{content:"";position:absolute;width:570px;height:570px;right:-150px;top:-205px;border:1px solid #ffffff27;border-radius:50%;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff07,0 0 0 110px #ffffff05}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;letter-spacing:-1px}.brand-mark{width:42px;height:42px;border-radius:14px;background:#ffffff25;display:grid;place-items:center;font-size:22px}.cover-kicker,.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.cover-kicker{color:#dfd9ff}.cover-copy{position:absolute;left:78px;top:182px;width:555px}.cover h1{font-size:79px;line-height:1.04;letter-spacing:-4px;margin:17px 0 12px}.cover h1 em{font-style:normal;color:#f5d894}.cover-subtitle{font-size:23px;line-height:1.5;color:#f0edff;max-width:525px}.cover-meta{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;color:#e8e3ff;font-size:15px}.meta-label{display:block;color:#c5bafa;font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:5px}.cover-shot{position:absolute;right:53px;top:170px;width:530px;height:340px;padding:12px;border:1px solid #ffffff5c;border-radius:20px;background:#ffffff1a;box-shadow:0 28px 65px #2b206047;transform:rotate(2deg)}.cover-shot img{width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:12px}.cover-note{position:absolute;right:80px;bottom:115px;color:#e9e3ff;font-size:11px;letter-spacing:1.3px}.cover-bottom{position:absolute;left:78px;right:78px;bottom:42px;display:flex;justify-content:space-between;color:#d4cdf9;font-size:11px;letter-spacing:1px}.section-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.eyebrow{color:#8174bd;font-size:10px}.slide-title{font-size:39px;letter-spacing:-1.6px;line-height:1.1;margin:8px 0 0}.slide-subtitle{color:var(--muted);font-size:16px;margin-top:9px}.page-no{color:#999bad;font-size:12px;letter-spacing:1px}.footer{position:absolute;left:76px;right:76px;bottom:24px;display:flex;justify-content:space-between;color:#9a9daf;font-size:10px;letter-spacing:1px;text-transform:uppercase}.panel{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 24px #2d305008}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.problem-card{padding:27px 29px;min-height:300px}.problem-card h3{margin:13px 0 10px;font-size:22px}.problem-card p,.body-copy{font-size:16px;line-height:1.62;color:#676a7e}.icon-bubble{width:46px;height:46px;border-radius:14px;background:var(--lav);display:grid;place-items:center;color:var(--purple);font-size:22px}.icon-peach{background:#fff0e5;color:#c17a51}.icon-mint{background:#e8f5ee;color:#4e9476}.callout{padding:15px 19px;border-radius:13px;background:#f7f3e8;border:1px solid #f0e7ce;color:#756244;font-size:14px;line-height:1.5}.arch{display:grid;grid-template-columns:1fr 54px 1.15fr 54px 1fr;align-items:center;margin-top:42px}.arch-card{height:240px;padding:23px 20px;display:flex;flex-direction:column;align-items:flex-start}.arch-card h3{font-size:19px;margin:17px 0 7px}.arch-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}.arch-label{margin-top:auto;padding:8px 10px;border-radius:9px;background:var(--lav);color:#6550c1;font-size:11px;font-weight:700}.arrow{font-size:29px;text-align:center;color:#8b7bd5}.db-split{display:grid;gap:7px;margin-top:14px;width:100%}.db-chip{padding:9px 10px;border-radius:9px;background:#f2f7ff;color:#4e709b;font-size:11px;font-weight:700}.arch-footer{margin-top:25px;padding:16px 21px;display:flex;align-items:center;gap:14px;background:#f3f1fc;border:1px solid #e8e3fa;border-radius:13px;color:#5e528b;font-size:13px}.shot-layout{display:grid;grid-template-columns:1.18fr .82fr;gap:34px;align-items:center}.shot-frame{padding:9px;border-radius:16px;background:white;border:1px solid var(--line);box-shadow:0 12px 32px #29294b12}.shot-frame img{display:block;width:100%;height:360px;object-fit:contain;object-position:center top;background:#f6f7fb;border-radius:10px}.shot-frame.tall img{height:425px}.shot-notes{display:grid;gap:14px}.note{padding:18px 19px;border-radius:14px;background:#fff;border:1px solid var(--line)}.note strong{display:block;font-size:15px;margin-bottom:5px}.note span{font-size:13px;color:var(--muted);line-height:1.5}.pill{display:inline-block;margin:4px 5px 0 0;padding:8px 11px;border-radius:999px;background:#eeebff;color:#6652c4;font-size:11px;font-weight:700}.route-list{display:grid;gap:8px;margin-top:13px}.route{display:flex;align-items:center;gap:10px;font-size:12px}.method{min-width:55px;padding:6px 7px;border-radius:7px;text-align:center;background:#e9f5ee;color:#378264;font-weight:800;font-size:10px}.route code{font-family:monospace;font-size:12px;color:#54566b}.validation-box{padding:22px 24px;background:linear-gradient(135deg,#f3f0ff,#eff6ff);border-radius:17px;border:1px solid #e7e5f5}.rule{display:flex;gap:12px;align-items:center;margin:15px 0;font-size:15px;color:#4f5163}.check{width:23px;height:23px;border-radius:50%;background:#e4f3eb;color:#3c926d;display:grid;place-items:center;font-size:13px;font-weight:bold}.code-card{padding:21px;border-radius:14px;background:#252537;color:#eae8fa;font-family:monospace;font-size:12px;line-height:1.75}.code-card .purple{color:#c6a9ff}.code-card .green{color:#a6e2bb}.code-card .blue{color:#9ed8ff}.test-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:19px}.test-stat{text-align:center;padding:17px 10px;border-radius:13px;background:#fff;border:1px solid var(--line)}.test-stat strong{display:block;font-size:28px;color:var(--purple)}.test-stat span{font-size:11px;color:var(--muted)}.deploy-steps{display:grid;gap:12px}.step{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:14px 16px;border:1px solid var(--line);background:#fff;border-radius:13px}.step-num{width:30px;height:30px;border-radius:10px;background:#eeeaff;color:#6652c4;font-weight:800;display:grid;place-items:center}.step strong{font-size:14px}.step span{display:block;margin-top:4px;font-size:12px;color:var(--muted);line-height:1.5}.conclusion{padding:30px 34px;border-radius:20px;color:#fff;background:linear-gradient(125deg,#5540b5,#806bdb)}.conclusion h3{font-size:25px;margin:0 0 12px}.conclusion p{font-size:16px;line-height:1.7;color:#f0edff;margin:0}.closing{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}.closing-mark{font-size:90px;color:#b8a8ff;text-align:center}.small-muted{font-size:11px;color:#999bad}
+@media print{html,body{width:1280px;background:white}.deck{width:1280px}.slide{margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide:before{print-color-adjust:exact}.footer{bottom:22px}}
+@media screen{.deck{width:1280px}.slide{margin:18px auto;box-shadow:0 15px 40px #2526381e}}
+</style>
+</head>
+<body>
+<main class="deck">
+<section class="slide cover">
+  <div class="brand"><span class="brand-mark">◉</span> nimbo<span style="color:#f5d894">.</span></div>
+  <div class="cover-copy">
+    <div class="cover-kicker">PROYECTO FINAL · DESARROLLO WEB</div>
+    <h1>Tu biblioteca.<br><em>Tus historias.</em></h1>
+    <div class="cover-subtitle">Nimbo · Aplicación web para organizar y explorar una colección personal de libros.</div>
+    <div class="cover-meta">
+      <div><span class="meta-label">Presenta</span>[Nombre del alumno/a]</div>
+      <div><span class="meta-label">Asignatura</span>[Nombre de la materia]</div>
+      <div><span class="meta-label">Institución</span>[Nombre de la institución]</div>
+      <div><span class="meta-label">Fecha</span>7 de diciembre de 2026</div>
+    </div>
+  </div>
+  <div class="cover-shot"><img src="assets/dashboard.png" alt="Vista real del tablero de Nimbo" /></div>
+  <div class="cover-note">REACT · LARAVEL · MONGODB</div>
+  <div class="cover-bottom"><span>Biblioteca personal de lectura</span><span>01 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">01 · CONTEXTO</div><h2 class="slide-title">¿Qué es Nimbo?</h2><div class="slide-subtitle">Un espacio personal para registrar, ordenar y volver a descubrir libros.</div></div><div class="page-no">02 / 10</div></div>
+  <div class="grid-2">
+    <article class="panel problem-card"><div class="icon-bubble">⌕</div><h3>La necesidad</h3><p>Las lecturas, autores y géneros que nos gustan suelen quedar dispersos. Nimbo reúne esa información en una biblioteca personal fácil de consultar.</p></article>
+    <article class="panel problem-card"><div class="icon-bubble icon-peach">✦</div><h3>El objetivo</h3><p>Construir una aplicación con varias vistas, autenticación, validación y operaciones CRUD conectadas a una API propia con persistencia en MongoDB.</p></article>
+  </div>
+  <div class="callout" style="margin-top:20px"><strong>Alcance:</strong> registro e inicio de sesión, tablero, colección, géneros, autores y perfil; operaciones protegidas para administrar libros.</div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>React + API propia</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">02 · ARQUITECTURA</div><h2 class="slide-title">De la interfaz a los datos</h2><div class="slide-subtitle">Cada tecnología cumple una responsabilidad clara en el proyecto.</div></div><div class="page-no">03 / 10</div></div>
+  <div class="arch">
+    <article class="panel arch-card"><div class="icon-bubble">⚛</div><h3>React + Vite</h3><p>Vistas y componentes. Navegación con rutas protegidas. Fetch envía y recibe JSON.</p><div class="arch-label">Interfaz · JavaScript</div></article>
+    <div class="arrow">→</div>
+    <article class="panel arch-card"><div class="icon-bubble icon-peach">⇄</div><h3>Laravel API</h3><p>Valida solicitudes, aplica reglas de negocio y protege operaciones con tokens de Sanctum.</p><div class="arch-label">API REST · Bearer token</div></article>
+    <div class="arrow">→</div>
+    <article class="panel arch-card"><div class="icon-bubble icon-mint">▤</div><h3>Persistencia</h3><div class="db-split"><div class="db-chip">MongoDB · libros</div><div class="db-chip">SQLite / SQL · usuarios y tokens</div></div><p style="margin-top:10px">Cada almacenamiento conserva la información que le corresponde.</p></article>
+  </div>
+  <div class="arch-footer"><span style="font-size:20px">🔒</span><span><strong>Flujo:</strong> React → Fetch → Laravel → validación/autenticación → MongoDB o SQL → respuesta JSON.</span></div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>Arquitectura de la solución</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">03 · ACCESO Y VALIDACIÓN</div><h2 class="slide-title">Cuentas protegidas</h2><div class="slide-subtitle">La seguridad forma parte del flujo desde el registro.</div></div><div class="page-no">04 / 10</div></div>
+  <div class="shot-layout">
+      <div class="shot-frame tall auth-shot"><img src="assets/registro.png" alt="Pantalla real de registro" /></div>
+    <div>
+      <div class="validation-box"><div class="eyebrow">REQUISITOS DE CONTRASEÑA</div><div class="rule"><span class="check">✓</span>Al menos 8 caracteres</div><div class="rule"><span class="check">✓</span>Una letra mayúscula</div><div class="rule"><span class="check">✓</span>Un número</div><div class="rule"><span class="check">✓</span>Un carácter especial</div></div>
+      <div class="note" style="margin-top:14px"><strong>Validación en dos capas</strong><span>El formulario informa los requisitos y Laravel vuelve a verificarlos antes de crear la cuenta. Las alertas y errores se muestran en español.</span></div>
+      <div class="route-list"><div class="route"><span class="method">POST</span><code>/api/auth/register</code></div><div class="route"><span class="method">POST</span><code>/api/auth/login</code></div></div>
+    </div>
+  </div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>Sanctum · validación de datos</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">04 · TABLERO</div><h2 class="slide-title">Una vista rápida de la biblioteca</h2><div class="slide-subtitle">Resumen y últimas incorporaciones consultadas desde la API.</div></div><div class="page-no">05 / 10</div></div>
+  <div class="shot-layout">
+    <div class="shot-frame"><img src="assets/dashboard.png" alt="Tablero real de Nimbo con colección de demostración" /></div>
+    <div class="shot-notes"><div class="note"><strong>Indicadores</strong><span>Total de libros, géneros y autores se calcula a partir de la colección obtenida por Fetch.</span></div><div class="note"><strong>Actividad reciente</strong><span>Las últimas lecturas se presentan como accesos directos a la colección.</span></div><div class="note"><strong>Vista personalizada</strong><span>El saludo y el menú muestran el perfil de la cuenta autenticada.</span></div><div class="pill">GET /api/libros</div></div>
+  </div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>Dashboard conectado a la API</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">05 · CRUD</div><h2 class="slide-title">Administrar la colección</h2><div class="slide-subtitle">Buscar, filtrar, crear, editar y eliminar desde una misma vista.</div></div><div class="page-no">06 / 10</div></div>
+  <div class="shot-layout">
+    <div class="shot-frame"><img src="assets/coleccion.png" alt="Vista real de libros con filtros y acciones CRUD" /></div>
+    <div><div class="note"><strong>CREATE · POST</strong><span>El formulario valida título, autor y año antes de guardar.</span></div><div class="note" style="margin-top:11px"><strong>READ · GET</strong><span>La colección carga desde MongoDB y ofrece búsqueda por título o autor.</span></div><div class="note" style="margin-top:11px"><strong>UPDATE / DELETE · PUT / DELETE</strong><span>Edición desde modal y eliminación con confirmación personalizada.</span></div><div class="route-list"><div class="route"><span class="method">GET</span><code>/api/libros</code></div><div class="route"><span class="method">POST</span><code>/api/libros</code></div><div class="route"><span class="method">PUT</span><code>/api/libros/{id}</code></div><div class="route"><span class="method">DELETE</span><code>/api/libros/{id}</code></div></div></div>
+  </div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>CRUD · MongoDB</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">06 · EXPLORACIÓN</div><h2 class="slide-title">Más formas de recorrer historias</h2><div class="slide-subtitle">Autores y géneros se derivan de los mismos datos de la API.</div></div><div class="page-no">07 / 10</div></div>
+  <div class="grid-2">
+    <div><div class="shot-frame"><img src="assets/generos.png" alt="Vista real de géneros" style="height:310px" /></div><div class="note" style="margin-top:12px"><strong>Géneros</strong><span>Agrupación dinámica y enlace a la colección filtrada por género.</span></div></div>
+    <div><div class="shot-frame"><img src="assets/autores.png" alt="Vista real de autores" style="height:310px" /></div><div class="note" style="margin-top:12px"><strong>Autores</strong><span>Conteo de libros por autor y búsqueda por nombre.</span></div></div>
+  </div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>Vistas complementarias</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">07 · API PROPIA</div><h2 class="slide-title">Rutas y responsabilidades</h2><div class="slide-subtitle">El frontend consume endpoints JSON; Sanctum controla las rutas privadas.</div></div><div class="page-no">08 / 10</div></div>
+  <div class="grid-2">
+    <div class="panel" style="padding:23px 25px"><div class="eyebrow">AUTENTICACIÓN</div><div class="route-list"><div class="route"><span class="method">POST</span><code>/api/auth/register</code></div><div class="route"><span class="method">POST</span><code>/api/auth/login</code></div><div class="route"><span class="method">GET</span><code>/api/auth/user</code></div><div class="route"><span class="method">POST</span><code>/api/auth/logout</code></div></div><div class="callout" style="margin-top:18px">Token personal en encabezado <code>Authorization: Bearer …</code></div></div>
+    <div class="panel" style="padding:23px 25px"><div class="eyebrow">ESTRUCTURA</div><div class="code-card" style="margin-top:12px"><span class="purple">resources/js</span><br>├── pages/ <span class="green">(vistas)</span><br>├── components/ <span class="green">(componentes)</span><br>├── contexts/ <span class="green">(sesión y avisos)</span><br>├── hooks/ <span class="green">(lógica de libros)</span><br>└── api/ <span class="green">(Fetch + errores)</span><br><br><span class="blue">app/Http/Controllers/Api</span><br>└── AuthController + LibroController</div></div>
+  </div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>React Router · Laravel API · Sanctum</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">08 · PRUEBAS Y RESULTADOS</div><h2 class="slide-title">Verificar también es construir</h2><div class="slide-subtitle">Se probaron rutas, validaciones y comportamiento observable.</div></div><div class="page-no">09 / 10</div></div>
+  <div class="grid-2">
+    <div class="validation-box"><div class="eyebrow">PRUEBAS AUTOMATIZADAS</div><div class="test-stats"><div class="test-stat"><strong>13</strong><span>pruebas aprobadas</span></div><div class="test-stat"><strong>32</strong><span>afirmaciones</span></div><div class="test-stat"><strong>0</strong><span>fallos</span></div></div><p class="body-copy" style="font-size:13px;margin:18px 0 0">Incluyen registro y reglas de contraseña, inicio de sesión, token, cierre de sesión, protección de rutas y renderizado de la aplicación.</p></div>
+    <div><div class="note"><strong>Prueba funcional del CRUD</strong><span>Se verificó alta, consulta, actualización y eliminación contra MongoDB con registros temporales de demostración.</span></div><div class="note" style="margin-top:13px"><strong>Build de producción</strong><span>Vite compiló los assets para Laravel y para el modo estático de GitHub Pages.</span></div><div class="callout" style="margin-top:13px">La colección real del usuario se mantiene separada de los datos temporales usados para las capturas.</div></div>
+  </div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>Pruebas · compilación · CRUD</span></div>
+</section>
+
+<section class="slide">
+  <div class="section-top"><div><div class="eyebrow">09 · DESPLIEGUE Y CIERRE</div><h2 class="slide-title">Publicación con arquitectura realista</h2><div class="slide-subtitle">Frontend estático y API dinámica son servicios distintos.</div></div><div class="page-no">10 / 10</div></div>
+  <div class="closing">
+    <div class="deploy-steps">
+      <div class="step"><div class="step-num">1</div><div><strong>Subir el repositorio</strong><span>Código versionado en GitHub: mc670747-eng/proyecto-final.</span></div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>Desplegar Laravel + MongoDB</strong><span>API, base Mongo y almacenamiento SQL deben estar disponibles en un proveedor.</span></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>Publicar GitHub Pages</strong><span>El workflow compila React y requiere configurar VITE_API_URL y CORS para el backend.</span></div></div>
+      <div class="step"><div class="step-num">4</div><div><strong>Verificar extremo a extremo</strong><span>Probar cuenta, rutas protegidas y CRUD desde la página publicada.</span></div></div>
+    </div>
+    <div><div class="conclusion"><h3>Conclusión</h3><p>Nimbo integra React, Vite, Fetch, Laravel, Sanctum y MongoDB en una experiencia para organizar lecturas. El proyecto demuestra navegación por vistas, validación cliente/servidor y CRUD sobre una API propia.</p></div><div class="closing-mark">✳</div><div class="small-muted" style="text-align:center">Gracias · ¿Preguntas?</div></div>
+  </div>
+  <div class="footer"><span>NIMBO · PROYECTO FINAL</span><span>GitHub · GitHub Pages · API propia</span></div>
+</section>
+</main>
+</body>
+</html>
